@@ -4,7 +4,7 @@ import { kvs, WhereConditions } from '@forge/kvs';
 const CYCLE_MS = 7 * 24 * 60 * 60 * 1000;
 const LAST_REPORT_KEY = 'privacy:last-report';
 
-async function readRecords(store, prefix) {
+export async function readRecords(store, prefix) {
   const records = [];
   let cursor;
   do {
