@@ -34,6 +34,7 @@
     "forgeExperience": "Forge Custom UI, bridge APIs, hosted storage, and workflow validators made it practical to keep the issue panel, source review, receipt, and closure decision in one app. The main implementation challenges were connecting Jira and Confluence on the same site, distinguishing development and production installations with separate KVS data, and invalidating a sign-off when the issue or a classified page changed. The read-only Forge action gave Rovo access to the app's receipt while preserving the caller's Jira and Confluence access checks. Letting Forge handle the authorization prompt was essential to calling the action from Chat. Clearer cross-product installation guidance and clearer environment labels in workflow validator selection would improve the development experience.",
     "aiTools": "Codex assisted with implementation, automated tests, evaluation, and real-platform workflow checks. Gemini 4 NEON Extra High directly improved the interface and reviewed functionality, privacy handling, narration, subtitles, and sampled video frames. The demo uses synthetic English narration. The running app sends no work-item content to external AI services.",
     "learning": "Somewhat",
-    "futureUse": "Not sure"
+    "futureUse": "Not sure",
+    "bonusPrize": "Best Agents - Rovo/Assignable agents"
   }
 }
