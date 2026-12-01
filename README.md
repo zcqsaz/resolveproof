@@ -17,10 +17,9 @@ The latest receipt and each audit copy store the signing owner's Atlassian accou
 
 ## Development and installation
 
-Use Node.js 24.22.1 or newer. This workspace includes portable Node 24.23.0 under the ignored `.tools` directory because the host's Node 24.18.0 is too old for Forge CLI 16.
+Use Node.js 24.22.1 or newer and ensure `node` and `npm` are on your PATH. Development used Node.js 24.23.0 with Forge CLI 16.
 
 ```powershell
-$env:PATH=(Resolve-Path '.tools\node-v24.23.0-win-x64').Path + ';' + $env:PATH
 npm install
 npm --prefix static/app install
 npm run build
@@ -34,20 +33,48 @@ To enable the gate, a Jira administrator opens a **company-managed** project's w
 
 Install the reviewed **production v2.0.0** build: [Install ResolveProof](https://developer.atlassian.com/console/install/e1c3753d-6cb5-47bf-86ac-53b4538cd01b?signature=AYABeBOAFSec4xhDfM%2BeudFSf6kAAAADAAdhd3Mta21zAEthcm46YXdzOmttczp1cy13ZXN0LTI6NzA5NTg3ODM1MjQzOmtleS83MDVlZDY3MC1mNTdjLTQxYjUtOWY5Yi1lM2YyZGNjMTQ2ZTcAuAECAQB4CxqLTo9l4lqXuFjNim1xJM%2Bp%2F3TVP9xHS2BrU5DRRucBjKCayrb74QAaxNMfJVaN7AAAAH4wfAYJKoZIhvcNAQcGoG8wbQIBADBoBgkqhkiG9w0BBwEwHgYJYIZIAWUDBAEuMBEEDAEDHu2rcRKOkKWstwIBEIA7dP4dkMIfY10NoEEf0o117No6BCGb59DgsT6EO7rJEpMbzYatDLVw67%2BgUwDXe1WAIHztlMuJZ6voxhIAB2F3cy1rbXMAS2Fybjphd3M6a21zOmV1LXdlc3QtMTo3MDk1ODc4MzUyNDM6a2V5LzQ2MzBjZTZiLTAwYzMtNGRlMi04NzdiLTYyN2UyMDYwZTVjYwC4AQICAHi9bVMAkme4qVQX1fQHo6ePw3H40A7cGfz7yrmSfBWMXgGLnhR7uV%2FyLNXRxs9ywqcRAAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQMGL9qoUCkUPi4YSqPAgEQgDsZxlfxM2A2u0utNd1wBAG3Q6seaI8%2FEvLdV3NkPX%2FImrAFyePWcKZmOm33Tk7qPG6ErnIIZ8Y1HenZUgAHYXdzLWttcwBLYXJuOmF3czprbXM6dXMtZWFzdC0xOjcwOTU4NzgzNTI0MzprZXkvNmMxMjBiYTAtNGNkNS00OTg1LWI4MmUtNDBhMDQ5NTJjYzU3ALgBAgIAeDYASx0XCjkny4iLV6vz%2BKtEGSGT6kdt0QRpkn6D%2FlVEAaanZlK0grBuKqm0wXRPvJUAAAB%2BMHwGCSqGSIb3DQEHBqBvMG0CAQAwaAYJKoZIhvcNAQcBMB4GCWCGSAFlAwQBLjARBAyRfaL7WwX55g0TpxoCARCAOycfaTVSqHbBIYtAxdL15QoE%2F9xxBjALOSnfaQ6YWALvvqe3FZg35sJYSK9XRIL59KE9ikAhNALeIsGGAgAAAAAMAAAQAAAAAAAAAAAAAAAAAHs8RvL9E0roLYnTnTvfzlj%2F%2F%2F%2F%2FAAAAAQAAAAAAAAAAAAAAAQAAADI10pohuKX%2F4HdOomZsTJ36H4dKEiRlCLbJF6TIE9LRjkLUIye1z%2BRjYdSCvVY0suVi10CKJDCrM%2FuZG1%2FTAh7nsk0%3D&product=jira&product=confluence). A site administrator must install it on a site with both Jira and Confluence. In a company-managed Bug or Incident project, add **ResolveProof closure sign-off** to the Done or Resolve transition and publish the workflow. Open the assigned test issue and the **ResolveProof** panel, review the source records, and sign the verification note. The official development site has both products installed; production and development keep separate receipts.
 
-## Five-minute demonstration path
+## Judge walkthrough on a fresh site
 
-Record a single live screen capture lasting about **4 minutes 40 seconds**. All Jira issues and Confluence pages shown must carry **Synthetic QA** labels. Reset the prepared fixtures before recording: keep RPQ-1 resolved, RPQ-2 without closure evidence, reopen RPQ-3, mark applicable runbook `3768322` as `Status: outdated`, and leave unrelated library page `4128769` outdated. The application and transitions run on the real Atlassian site; the incident content is synthetic.
+Use a site with Jira and Confluence and a Jira administrator account. Open **Install ResolveProof** above, install the production app into Jira, and connect Confluence on the same site. Both products must be connected before testing the workflow gate.
 
-| Time | Screen action and claim |
-| --- | --- |
-| 0:00–0:35 | Show RPQ-1 resolved before RPQ-3 was created. Show RPQ-3's possible recurrence label and source link; RPQ-2 is an unresolved candidate, not a recurrence. |
-| 0:35–1:15 | On RPQ-2 show 0/3 closure sections despite its negative wording, attempt Done, then show To Do persists. This is the actual workflow validator. |
-| 1:15–2:05 | On RPQ-3 show applicable runbook `3768322` marked outdated and blocking sign-off. Revise its `Status: current` in Confluence, then refresh the panel. |
-| 2:05–3:15 | Review RPQ-1 and runbook `3768322`. Show library policy `4128769` as a search candidate and explain why it is unrelated; mark **Not relevant to this issue** with a concrete reason. |
-| 3:15–4:05 | Enter the synthetic verification note and sign. Show the KVS receipt with one reviewed page and one excluded candidate, including the reason. |
-| 4:05–4:40 | Attempt Done on RPQ-3, refresh Jira to show persistent Done, and show the historical receipt without an active sign-off blocker. |
+1. In a **company-managed** software project, create a Bug titled **Checkout payment timeout after queue retry**. Mark this historical fixture Done before adding the validator. Ensure its workflow sets a Resolution and resolved date. Create the next Bug only after this historical Bug is resolved, so the app can identify the order of events.
+2. Create a Confluence page titled **Checkout payment timeout runbook**. Paste the following synthetic content and publish it:
 
-Keep page-version invalidation as a separate optional proof point if the recording is shorter than five minutes; the local live-validation record contains the actual rejected transition and later successful retry. Do not describe the synthetic fixtures as production incidents or use the public duplicate benchmark as a measured closure improvement.
+   ```text
+   Synthetic ResolveProof QA fixture. Status: current.
+   Checkout payment timeout after queue retry.
+   Root cause: queued retries reused an expired payment token after a timeout.
+   Fix: refresh the token before retrying and preserve an idempotency key.
+   Verification: DEMO-RETRY-02 describes expired-token retries and duplicate-payment prevention in this synthetic fixture.
+   ```
+
+3. In the Jira workflow editor, select the transition to Done, add **ResolveProof closure sign-off** under validators, and save or publish the workflow. Apply it to the Bug work type. The issue panel alone does not enforce closure.
+4. Create a second Bug with the same title and assign it to your own account. Initially leave its description as **Synthetic QA recurrence; closure evidence has not yet been supplied.** Open **Apps → ResolveProof** on the issue. Try Done: Jira should reject the transition and display **Open ResolveProof and sign off the closure evidence before this transition.**
+5. Edit the current Bug description to the following, then refresh the ResolveProof panel:
+
+   ```text
+   Synthetic ResolveProof QA fixture: recurrence after the earlier Bug was resolved.
+   Root cause: queued retries reused an expired payment token after the first request timed out.
+   Fix: refresh the payment token before each queued retry and preserve an idempotency key.
+   Verification: DEMO-RETRY-02 checks expired-token retries and duplicate-payment prevention in this synthetic fixture.
+   ```
+
+6. Open and review the earlier Jira Bug and the published runbook through their source links. Mark the Jira record reviewed and the runbook **Applicable · reviewed**. If the search also finds an unrelated page, inspect it, select **Not relevant to this issue**, and write a specific exclusion reason. An applicable outdated page must be revised and published before refreshing the panel.
+7. Enter a verification note of at least 30 characters, for example: **Synthetic QA: reviewed the earlier Bug and the current checkout runbook and checked the DEMO-RETRY-02 fixture statement.** Sign the closure evidence. The panel should display **Valid for closure**. Select Done, reload Jira, and confirm Done plus the historical receipt.
+
+For the revision check, repeat sign-off on a reopened Bug, then edit and publish the applicable runbook before selecting Done. The validator should reject that stale receipt. Refresh the panel, review the changed page, and sign again to continue.
+
+## Demonstration
+
+Watch the [public English demonstration](https://youtu.be/vGgWfY7wESM), approximately 2 minutes 24 seconds. It follows the reviewed production build on a real Atlassian site and combines captured UI states with an actual Done-transition recording. All incident and knowledge content is labeled **Synthetic QA**.
+
+1. Show the production installation page, then RPQ-2 with missing root cause, fix, and verification sections.
+2. Select Done and capture the production validator's rejection while Jira remains To Do. Then show the earlier resolved RPQ-1 as a possible recurrence for RPQ-3.
+3. Show the current checkout runbook in Confluence, the reviewed records, and the unrelated library checkout policy with its written exclusion reason.
+4. Sign the completed RPQ-3 evidence. The receipt records the owner, verification note, one reviewed Jira issue, one applicable Confluence page, and one excluded page.
+5. Close RPQ-3, reload Jira, and show persistent Done with the historical receipt.
+
+The capture sources and frame timestamps are retained locally. `release/storyboard.json` contains the narration, and `release/make_demo.py` generates the video and English subtitles. The earlier page-version rejection tests are documented separately in the validation record.
 
 ## Evaluation
 
@@ -63,7 +90,7 @@ Registered for Codegeist 2026 on December 1, 2026 as a new Forge project. The cu
 
 All **26 automated tests** pass, the Custom UI builds, and Forge lint reports no issues. The tests cover closure-field parsing, timezone-equivalent timestamps, page classifications, version drift, query tightening, new candidates, privacy pagination, reporting cadence, and preserving a replacement receipt during privacy cleanup. Gemini 4 NEON Extra High returned technical GO for the final functionality and the targeted privacy review.
 
-Controlled tests on the real Atlassian site exercised missing-receipt rejection, an applicable outdated runbook, exclusion of an unrelated old page, a page edit after panel load, invalidation after sign-off, and successful persistent closure. The issue content is explicitly synthetic. The judge installation link and public source are available. Production workflow acceptance and the public demonstration remain in progress.
+Controlled tests on the real Atlassian site exercised missing-receipt rejection, an applicable outdated runbook, exclusion of an unrelated old page, a page edit after panel load, invalidation after sign-off, and successful persistent closure. On December 2, the RPQ workflow was switched to the production validator. Production logs confirmed rejection of RPQ-2 without a receipt and acceptance of RPQ-3 with two classified Confluence candidates. An independent Jira reload confirmed persistent Done and the historical production receipt. The judge installation link, public source, and English video are available. The Devpost entry is saved as a draft with project details and testing instructions complete. An independent Astra review passed the engineering checks; the next impact evaluation is a pilot with incident owners.
 
 The [official Codegeist rules](https://codegeist2026.devpost.com/rules) require a working Forge installation link, a public demonstration shorter than five minutes, and English submission materials. The deadline is December 22, 2026 at 12:00 PM PST (December 23 at 04:00 Beijing time).
 

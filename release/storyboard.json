@@ -1,0 +1,60 @@
+{
+  "title": "ResolveProof — a verifiable closure check",
+  "voice": "en-US-AndrewMultilingualNeural",
+  "scenes": [
+    {
+      "id": "01-install",
+      "capture": "10-install",
+      "heading": "Close recurring issues with evidence",
+      "narration": "Closing a recurring Jira defect should leave a clear evidence trail. ResolveProof connects Jira and Confluence for that sign-off. This edited production walkthrough uses synthetic QA fixtures."
+    },
+    {
+      "id": "02-missing",
+      "capture": "03-rpq2-missing",
+      "heading": "Three required closure sections",
+      "narration": "RPQ-2 reports that root cause, fix, and verification have not yet been supplied. ResolveProof requires a substantive entry for each closure section and shows zero of three here."
+    },
+    {
+      "id": "03-blocked",
+      "capture": "04-rpq2-blocked",
+      "heading": "The production workflow blocks Done",
+      "narration": "Selecting Done opens Jira's real status menu. We choose Done on this production issue. ResolveProof's workflow validator rejects the transition because there is no signed closure receipt. Jira remains To Do, and the error is shown on screen."
+    },
+    {
+      "id": "04-recurrence",
+      "capture": "02-rpq3-recurrence",
+      "heading": "A previous resolved failure",
+      "narration": "RPQ-1 was resolved before RPQ-3 was created. ResolveProof surfaces the earlier issue as a possible recurrence and links directly to it, so the closure review starts with the previous fix and its timing."
+    },
+    {
+      "id": "05-current-runbook",
+      "capture": "06-runbook-current",
+      "heading": "Review applicable guidance",
+      "narration": "For RPQ-3, the matching checkout runbook is current. We review that guidance and the earlier resolved issue as evidence for the assigned owner's sign-off."
+    },
+    {
+      "id": "06-exclusion",
+      "capture": "07-rpq3-review",
+      "heading": "An unrelated search hit, explained",
+      "narration": "A search result called Library checkout policy also appears. It covers book loans and fines, while this issue concerns payment retry. Here the page is marked not relevant, with the reason preserved in the audit receipt."
+    },
+    {
+      "id": "07-signed",
+      "capture": "08-rpq3-signed",
+      "heading": "Signed closure evidence",
+      "narration": "The issue now has root cause, fix, and verification. This assigned-owner sign-off records a synthetic verification note, one reviewed Jira issue, one applicable Confluence page, and one excluded page. ResolveProof shows Valid for closure."
+    },
+    {
+      "id": "08-done",
+      "capture": "09-rpq3-done",
+      "heading": "Closure persists after reload",
+      "narration": "With this receipt, Jira's Done transition succeeded. After an independent reload, RPQ-3 remains Done, and ResolveProof shows the signed receipt as history."
+    },
+    {
+      "id": "09-install-link",
+      "capture": "10-install",
+      "heading": "Install ResolveProof",
+      "narration": "The production installation link, public source, and privacy policy are available in the submission. Judges can install ResolveProof on a Jira and Confluence site and inspect the workflow themselves."
+    }
+  ]
+}

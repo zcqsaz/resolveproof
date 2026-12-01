@@ -5,3 +5,6 @@ static/app/dist/
 .tools/
 *.log
 eval/live-validation.json
+release/capture/
+release/*.mp4
+release/resolveproof-demo-*/

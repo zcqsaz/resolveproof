@@ -1,0 +1,159 @@
+1
+00:00:00,300 --> 00:00:02,370
+Closing a recurring Jira defect
+
+2
+00:00:02,410 --> 00:00:04,819
+should leave a clear evidence trail.
+
+3
+00:00:04,859 --> 00:00:07,454
+ResolveProof connects Jira and
+
+4
+00:00:07,494 --> 00:00:10,002
+Confluence for that sign-off.
+
+5
+00:00:10,042 --> 00:00:12,680
+This edited production walkthrough
+
+6
+00:00:12,720 --> 00:00:14,926
+uses synthetic QA fixtures.
+
+7
+00:00:16,133 --> 00:00:18,695
+RPQ-2 reports that root cause,
+
+8
+00:00:18,735 --> 00:00:22,944
+fix, and verification have not yet been supplied.
+
+9
+00:00:22,984 --> 00:00:25,626
+ResolveProof requires a substantive
+
+10
+00:00:25,666 --> 00:00:30,343
+entry for each closure section and shows zero of three here.
+
+11
+00:00:31,515 --> 00:00:35,449
+Selecting Done opens Jira's real status menu.
+
+12
+00:00:35,489 --> 00:00:38,092
+We choose Done on this production issue.
+
+13
+00:00:38,132 --> 00:00:41,679
+ResolveProof's workflow validator rejects the transition
+
+14
+00:00:41,719 --> 00:00:44,433
+because there is no signed closure receipt.
+
+15
+00:00:44,473 --> 00:00:48,394
+Jira remains To Do, and the error is shown on screen.
+
+16
+00:00:49,599 --> 00:00:54,795
+RPQ-1 was resolved before RPQ-3 was created.
+
+17
+00:00:54,835 --> 00:00:57,551
+ResolveProof surfaces the earlier issue as
+
+18
+00:00:57,591 --> 00:01:00,831
+a possible recurrence and links directly to it, so
+
+19
+00:01:00,871 --> 00:01:05,084
+the closure review starts with the previous fix and its timing.
+
+20
+00:01:06,277 --> 00:01:11,330
+For RPQ-3, the matching checkout runbook is current.
+
+21
+00:01:11,370 --> 00:01:15,130
+We review that guidance and the earlier resolved issue as
+
+22
+00:01:15,170 --> 00:01:18,117
+evidence for the assigned owner's sign-off.
+
+23
+00:01:19,318 --> 00:01:21,085
+A search result called
+
+24
+00:01:21,125 --> 00:01:24,124
+Library checkout policy also appears.
+
+25
+00:01:24,164 --> 00:01:26,381
+It covers book loans and fines,
+
+26
+00:01:26,421 --> 00:01:29,293
+while this issue concerns payment retry.
+
+27
+00:01:29,333 --> 00:01:32,834
+Here the page is marked not relevant, with the reason
+
+28
+00:01:32,874 --> 00:01:35,025
+preserved in the audit receipt.
+
+29
+00:01:36,212 --> 00:01:40,406
+The issue now has root cause, fix, and verification.
+
+30
+00:01:40,446 --> 00:01:45,002
+This assigned-owner sign-off records a synthetic verification
+
+31
+00:01:45,042 --> 00:01:47,262
+note, one reviewed Jira issue,
+
+32
+00:01:47,302 --> 00:01:51,331
+one applicable Confluence page, and one excluded page.
+
+33
+00:01:51,371 --> 00:01:54,328
+ResolveProof shows Valid for closure.
+
+34
+00:01:55,506 --> 00:01:59,075
+With this receipt, Jira's Done transition succeeded.
+
+35
+00:01:59,115 --> 00:02:02,660
+After an independent reload, RPQ-3 remains
+
+36
+00:02:02,700 --> 00:02:07,815
+Done, and ResolveProof shows the signed receipt as history.
+
+37
+00:02:09,006 --> 00:02:12,945
+The production installation link, public source, and privacy
+
+38
+00:02:12,985 --> 00:02:15,531
+policy are available in the submission.
+
+39
+00:02:15,571 --> 00:02:17,670
+Judges can install ResolveProof
+
+40
+00:02:17,710 --> 00:02:22,344
+on a Jira and Confluence site and inspect the workflow themselves.
