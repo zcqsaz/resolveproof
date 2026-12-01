@@ -1,0 +1,48 @@
+modules:
+  jira:issuePanel:
+    - key: resolveproof-issue-panel
+      resource: main
+      resolver:
+        function: resolver
+      title: ResolveProof
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+  jira:workflowValidator:
+    - key: resolveproof-closure-validator
+      name: ResolveProof closure sign-off
+      description: Requires a current evidence receipt before closing a bug or incident.
+      function: closure-validator
+  scheduledTrigger:
+    - key: resolveproof-privacy-cycle
+      function: privacy-report
+      interval: hour
+  function:
+    - key: resolver
+      handler: index.handler
+    - key: closure-validator
+      handler: validator.validateClosure
+    - key: privacy-report
+      handler: privacy.reportStoredPersonalData
+      timeoutSeconds: 900
+resources:
+  - key: main
+    path: static/app/dist
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - search:confluence
+    - read:page:confluence
+    - storage:app
+    - report:personal-data
+  content:
+    styles:
+      - unsafe-inline
+app:
+  compatibility:
+    jira:
+      required: true
+    confluence:
+      required: false
+  runtime:
+    name: nodejs24.x
+  id: ari:cloud:ecosystem::app/e1c3753d-6cb5-47bf-86ac-53b4538cd01b

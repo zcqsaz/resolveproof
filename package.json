@@ -1,0 +1,17 @@
+{
+  "name": "resolveproof-forge",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "npm --prefix static/app run build",
+    "test": "node --test test/*.test.js",
+    "benchmark": "node eval/public-duplicates.js",
+    "lint": "forge lint"
+  },
+  "dependencies": {
+    "@forge/api": "^8.5.1",
+    "@forge/kvs": "^2.1.3",
+    "@forge/resolver": "^2.0.2"
+  }
+}
